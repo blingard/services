@@ -1,0 +1,16 @@
+services:
+  superset:
+    build:
+      context: .
+      dockerfile: Dockerfile.superset
+    container_name: superset
+    restart: unless-stopped
+    ports:
+      - "8088:8088"
+    environment:
+      SUPERSET_SECRET_KEY: 1234567890
+    command: >
+      sh -c "superset db upgrade &&
+             superset fab create-admin --username admin --firstname Admin --lastname Superset --email admin@example.com --password admin &&
+             superset init &&
+             superset run -h 0.0.0.0 -p 8088"

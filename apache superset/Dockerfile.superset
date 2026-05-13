@@ -1,0 +1,11 @@
+FROM apache/superset:latest
+
+USER root
+# Installer psycopg2 avec le bon chemin Python (pas l'environnement virtuel qui n'existe pas encore au build)
+RUN pip install --no-cache-dir psycopg2-binary
+
+# Créer le répertoire site-packages dans l'environnement virtuel et copier les modules
+RUN mkdir -p /app/.venv/lib/python3.10/site-packages && \
+    cp -r /usr/local/lib/python3.10/site-packages/psycopg2* /app/.venv/lib/python3.10/site-packages/ 2>/dev/null || true
+
+USER superset
